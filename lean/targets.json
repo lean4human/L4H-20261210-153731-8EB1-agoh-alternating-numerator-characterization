@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153731-8EB1-agoh-alternating-numerator-characterization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonzero polynomial $f\\in\\mathbb{R}[X]$ that splits over $\\mathbb{R}$ and an integer $n\\ge 0$, form the rational function\n$$\nQ_n(X;f)=\\sum_{i=0}^{n}(-1)^i\\binom{n}{i}\\frac{1}{f(X^i)}.\n$$\nWrite $\\operatorname{num}(Q_n)$ for the reduced numerator in $\\mathbb{R}[X]$.\n\nAgoh conjectured that, for every such $f$,\n$$\n\\bigl(\\forall n\\ge 0,\\ (X-1)^n\\mid\\operatorname{num}(Q_n(X;f))\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\begin{gathered}\nf\\text{ is a monomial, or every root of }f\\\\\n\\text{ is simple and different from }1.\n\\end{gathered}\n$$\nHere a monomial is $aX^d$ with $a\\ne 0$ and $d\\ge 0$. Is the equivalence true?",
+          "title": "Agoh’s conjecture on numerator divisibility in alternating rational sums",
+          "value": "The conjecture asks whether divisibility by $(X-1)^n$ at every order forces a splitting real polynomial to be a monomial or to have only simple roots away from $1$. It puts the converse to Agoh’s simple-root theorem in terms of the reduced numerator of a rational function."
+        },
+        "zh": {
+          "statement": "设非零多项式 $f\\in\\mathbb{R}[X]$ 在实数域上完全分裂。对每个整数 $n\\ge 0$，定义有理函数\n$$\nQ_n(X;f)=\\sum_{i=0}^{n}(-1)^i\\binom{n}{i}\\frac{1}{f(X^i)}.\n$$\n记 $\\operatorname{num}(Q_n)$ 为 $Q_n$ 在 $\\mathbb{R}[X]$ 中的既约分子。\n\nAgoh 猜想，对每个这样的 $f$，\n$$\n\\bigl(\\forall n\\ge 0,\\ (X-1)^n\\mid\\operatorname{num}(Q_n(X;f))\\bigr)\n$$\n当且仅当 $f$ 是单项式，或者 $f$ 的每个根都是异于 $1$ 的单根。这里的单项式指 $aX^d$，其中 $a\\ne 0$ 且 $d\\ge 0$。这个等价关系是否成立？",
+          "title": "Agoh 关于有理函数交错和的分子整除猜想",
+          "value": "这个猜想考察各阶既约分子都能被 $(X-1)^n$ 整除时，在实数域上完全分裂的多项式是否必为单项式，或只有异于 $1$ 的单根。它把 Agoh 单根定理的逆向问题表述为有理函数既约分子的整除问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Takashi Agoh"
+        ],
+        "locator": "INTEGERS 26 (2026), A9, p. 9, unnumbered Conjecture. Theorem 3.1 and the question about its converse are on p. 7. The alternating sum is Eq. (3.1) on p. 6.",
+        "path": "README.md",
+        "prior_credit": "Takashi Agoh proves the sufficient simple-root case in Theorem 3.1 and poses the equivalence on p. 9. The fixed Trureturing declaration refutes the equivalence with $f=(X-2)^2$, a counterexample with $f(1)=1$ that satisfies the reduced-numerator divisibility at every order.",
+        "revision": "e3b56f1d66043bba1c5ef82697cc0b6714ecfa2f",
+        "sha256": "5ed9fd2f376fcf107b29f2d55c4c7c4388463f3797465c3cb185f388660131e3"
+      },
+      "state": "preparing",
+      "target_digest": "ba5665408f8a638c19755fd286252e51ce57929ffc41415800c32cf3f15be056"
+    }
+  }
 }
