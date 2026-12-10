@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonzero polynomial $f\\in\\mathbb{R}[X]$ that splits over $\\mathbb{R}$",
+      "id": "real-splitting-domain",
+      "lean_fragment": "∀ f : ℝ[X], f ≠ 0 → f.Splits →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "form the rational function\n$$\nQ_n(X;f)=\\sum_{i=0}^{n}(-1)^i\\binom{n}{i}\\frac{1}{f(X^i)}.\n$$",
+      "id": "alternating-sum",
+      "lean_fragment": "noncomputable def agohAlternatingRationalSum (f : ℝ[X]) (n : ℕ) : RatFunc ℝ :=\n  ∑ i ∈ range (n + 1), ((-1 : RatFunc ℝ) ^ i * (n.choose i : RatFunc ℝ)) /\n    algebraMap ℝ[X] (RatFunc ℝ) (f.comp (X ^ i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{num}(Q_n)$ for the reduced numerator in $\\mathbb{R}[X]$.",
+      "id": "reduced-numerator",
+      "lean_fragment": "∀ n : ℕ, (X - C (1 : ℝ)) ^ n ∣ (agohAlternatingRationalSum f n).num",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Agoh conjectured that, for every such $f$,\n$$\n\\bigl(\\forall n\\ge 0,\\ (X-1)^n\\mid\\operatorname{num}(Q_n(X;f))\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\begin{gathered}\nf\\text{ is a monomial, or every root of }f\\\\\n\\text{ is simple and different from }1.\n\\end{gathered}\n$$",
+      "id": "all-orders-equivalence",
+      "lean_fragment": "∀ f : ℝ[X], f ≠ 0 → f.Splits →\n    (agohAlternatingNumeratorProperty f ↔ agohIsMonomial f ∨ agohSimpleRootsAwayFromOne f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here a monomial is $aX^d$ with $a\\ne 0$ and $d\\ge 0$.",
+      "id": "nonzero-monomial",
+      "lean_fragment": "∃ (d : ℕ) (a : ℝ), a ≠ 0 ∧ f = monomial d a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f\\text{ is a monomial, or every root of }f\\\\\n\\text{ is simple and different from }1.",
+      "id": "simple-roots-away-from-one",
+      "lean_fragment": "∀ a : ℝ, f.IsRoot a → f.rootMultiplicity a = 1 ∧ a ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture on p. 9 quantifies over all nonzero real polynomials that split over $\\mathbb{R}$, including nonzero constants. Equation (3.1) is introduced on p. 6 under $f(1)\\ne 0$. To keep the quantifier as printed on p. 9, the formal statement uses the convention $1/0=0$ in $\\mathbb{R}(X)$ for the $i=0$ summand when $f(1)=0$.",
+      "id": "equation-domain-and-totalized-division",
+      "lean_fragment": "noncomputable def agohAlternatingRationalSum (f : ℝ[X]) (n : ℕ) : RatFunc ℝ :=\n  ∑ i ∈ range (n + 1), ((-1 : RatFunc ℝ) ^ i * (n.choose i : RatFunc ℝ)) /\n    algebraMap ℝ[X] (RatFunc ℝ) (f.comp (X ^ i))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e3b56f1d66043bba1c5ef82697cc0b6714ecfa2f",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes one equivalence per nonzero splitting real polynomial, with divisibility tested at every natural order. The assumptions disclose totalized division for the index-zero term at a root at one.",
+      "credit": "Takashi Agoh proposed the equivalence and proved the simple-root sufficient case. Trureturing supplies the complete refutation through a nonmonomial polynomial with a repeated real root and all-order divisibility.",
+      "motivation": "Agoh proves that the reduced numerator contains the order-dependent factor for polynomials with simple roots away from one, then asks whether this behavior characterizes a short list of root patterns.",
+      "statement": "For a nonzero polynomial $f\\in\\mathbb{R}[X]$ that splits over $\\mathbb{R}$ and an integer $n\\ge 0$, form the rational function\n$$\nQ_n(X;f)=\\sum_{i=0}^{n}(-1)^i\\binom{n}{i}\\frac{1}{f(X^i)}.\n$$\nWrite $\\operatorname{num}(Q_n)$ for the reduced numerator in $\\mathbb{R}[X]$.\n\nAgoh conjectured that, for every such $f$,\n$$\n\\bigl(\\forall n\\ge 0,\\ (X-1)^n\\mid\\operatorname{num}(Q_n(X;f))\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\begin{gathered}\nf\\text{ is a monomial, or every root of }f\\\\\n\\text{ is simple and different from }1.\n\\end{gathered}\n$$\nHere a monomial is $aX^d$ with $a\\ne 0$ and $d\\ge 0$. Is the equivalence true?",
+      "title": "Agoh’s conjecture on numerator divisibility in alternating rational sums"
+    },
+    "zh": {
+      "contribution": "冻结目标为每个在实数域上完全分裂的非零多项式写出一个等价关系，左侧要求所有自然数阶均满足整除，并明示一为根时零号项的除法约定。",
+      "credit": "Takashi Agoh 提出等价猜想并证明其中的单根充分性。Trureturing 给出完整否证，其反例是各阶均满足整除条件、带有实重根的非单项式。",
+      "motivation": "Agoh 证明只有异于一的单根时，交错有理函数既约分子包含随阶数变化的因子，并进一步考察这种整除性能否刻画多项式的根结构。",
+      "statement": "设非零多项式 $f\\in\\mathbb{R}[X]$ 在实数域上完全分裂。对每个整数 $n\\ge 0$，定义有理函数\n$$\nQ_n(X;f)=\\sum_{i=0}^{n}(-1)^i\\binom{n}{i}\\frac{1}{f(X^i)}.\n$$\n记 $\\operatorname{num}(Q_n)$ 为 $Q_n$ 在 $\\mathbb{R}[X]$ 中的既约分子。\n\nAgoh 猜想，对每个这样的 $f$，\n$$\n\\bigl(\\forall n\\ge 0,\\ (X-1)^n\\mid\\operatorname{num}(Q_n(X;f))\\bigr)\n$$\n当且仅当 $f$ 是单项式，或者 $f$ 的每个根都是异于 $1$ 的单根。这里的单项式指 $aX^d$，其中 $a\\ne 0$ 且 $d\\ge 0$。这个等价关系是否成立？",
+      "title": "Agoh 关于有理函数交错和的分子整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153731-8EB1-agoh-alternating-numerator-characterization",
+  "review_scope": {
+    "boundary_cases": "The order zero condition has unit divisor. Nonzero constants are allowed. When f(1) = 0, totalized division gives zero for the index-zero term and the positive-index compositions are nonzero.",
+    "correspondence": {
+      "conclusion": "All natural orders satisfy the polynomial divisibility if and only if the polynomial is a monomial or all its roots are simple and different from one.",
+      "correspondence": "The clauses anchor each part of the original statement and assumptions to literal manuscript and Lean bytes, including the location of the universal order quantifier inside the equivalence.",
+      "definitions": "The alternating binomial sum is an element of RatFunc over the reals. Its reduced numerator, nonzero monomial predicate and multiplicity-one root predicate are represented directly.",
+      "hypotheses": "The outer hypotheses are f ≠ 0 and that f splits over the reals. The assumptions distinguish the page 6 setup at f(1) ≠ 0 from the totalized convention for the page 9 quantifier.",
+      "reviewer": "site-review-JKeYMmSbxa-S8CwX19QF7U9ycNblTD3gTQx3mt3Hy-I",
+      "scope": "This review covers the whole page 9 conjecture. The page 8 discussion of higher-order factors for multiple roots and of analogous factors for nonreal roots leaves separate questions.",
+      "source_statement": "The complete target is Takashi Agoh’s unnumbered conjecture on page 9 of INTEGERS 26 (2026), A9, with Equation (3.1) on page 6 and the context of Theorem 3.1 on page 7."
+    },
+    "dependencies": "The target uses Mathlib’s Polynomial, Finset, RatFunc and natural binomial coefficients. Equation (3.1) supplies the definition, Theorem 3.1 supplies a partial result and the fixed Trureturing declaration refutes the full target.",
+    "domains": "The coefficients and roots are real. The polynomial f is nonzero and splits. Orders, summation indices and monomial exponents are natural numbers. Numerator divisibility is in the real polynomial ring.",
+    "nonvacuity": "The fixed nonconstant square splits, has value one at one and satisfies the reduced-numerator condition at all orders, while having a repeated root and at least two nonzero coefficients.",
+    "preparer": "site-publication-e3b56f1d66043bba1c5ef82697cc0b6714ecfa2f",
+    "reviewer": "site-review-JKeYMmSbxa-S8CwX19QF7U9ycNblTD3gTQx3mt3Hy-I",
+    "source_sha256": "5ed9fd2f376fcf107b29f2d55c4c7c4388463f3797465c3cb185f388660131e3",
+    "target_digest": "ba5665408f8a638c19755fd286252e51ce57929ffc41415800c32cf3f15be056"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Takashi Agoh"
+    ],
+    "locator": "INTEGERS 26 (2026), A9, p. 9, unnumbered Conjecture. Theorem 3.1 and the question about its converse are on p. 7. The alternating sum is Eq. (3.1) on p. 6.",
+    "path": "README.md",
+    "prior_credit": "Takashi Agoh proves the sufficient simple-root case in Theorem 3.1 and poses the equivalence on p. 9. The fixed Trureturing declaration refutes the equivalence with $f=(X-2)^2$, a counterexample with $f(1)=1$ that satisfies the reduced-numerator divisibility at every order.",
+    "revision": "e3b56f1d66043bba1c5ef82697cc0b6714ecfa2f",
+    "sha256": "5ed9fd2f376fcf107b29f2d55c4c7c4388463f3797465c3cb185f388660131e3"
+  },
+  "source_digest": "5ed9fd2f376fcf107b29f2d55c4c7c4388463f3797465c3cb185f388660131e3",
+  "sources": {
+    "README.md": {
+      "sha256": "5ed9fd2f376fcf107b29f2d55c4c7c4388463f3797465c3cb185f388660131e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial Finset\n\nnoncomputable def agohAlternatingRationalSum (f : ℝ[X]) (n : ℕ) : RatFunc ℝ :=\n  ∑ i ∈ range (n + 1), ((-1 : RatFunc ℝ) ^ i * (n.choose i : RatFunc ℝ)) /\n    algebraMap ℝ[X] (RatFunc ℝ) (f.comp (X ^ i))\n\ndef agohAlternatingNumeratorProperty (f : ℝ[X]) : Prop :=\n  ∀ n : ℕ, (X - C (1 : ℝ)) ^ n ∣ (agohAlternatingRationalSum f n).num\n\ndef agohIsMonomial (f : ℝ[X]) : Prop :=\n  ∃ (d : ℕ) (a : ℝ), a ≠ 0 ∧ f = monomial d a\n\ndef agohSimpleRootsAwayFromOne (f : ℝ[X]) : Prop :=\n  ∀ a : ℝ, f.IsRoot a → f.rootMultiplicity a = 1 ∧ a ≠ 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ f : ℝ[X], f ≠ 0 → f.Splits →\n    (agohAlternatingNumeratorProperty f ↔ agohIsMonomial f ∨ agohSimpleRootsAwayFromOne f)\n",
+    "state": "preparing",
+    "target_digest": "ba5665408f8a638c19755fd286252e51ce57929ffc41415800c32cf3f15be056"
+  },
+  "target_id": "proposition"
+}
