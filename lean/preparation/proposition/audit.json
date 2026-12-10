@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nonzero constants split and are in scope. The definition of the zero polynomial is immaterial because the outer hypothesis excludes it.",
+      "clause": "real-splitting-domain",
+      "conclusion": "Each polynomial satisfying the two restrictions is subject to the full equivalence of the numerator condition and the root alternatives.",
+      "definitions": "Real-rooted means splitting over the real coefficient field. The two Lean hypotheses are f ≠ 0 and f.Splits.",
+      "dependencies": "The binder uses the Mathlib real polynomial type and Splits over its coefficients, with no finite root enumeration in the target.",
+      "hypotheses": "The conjecture on page 9 states the nonzero and real-rooted hypotheses. The frozen translations both express them before introducing the sum.",
+      "nonvacuity": "Nonzero constants, linear polynomials and the cited square give actual members of the quantified domain.",
+      "quantifiers": "The outer binder ranges over every real polynomial. The order variable is bound inside the numerator property for that polynomial.",
+      "scope_and_credit": "This domain is Agoh’s printed page 9 domain. The narrower introductory setting of §3 is documented as context for Equation (3.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes i = 0, so the first denominator is f(1). At n = 0 the range consists of that single index.",
+      "clause": "alternating-sum",
+      "conclusion": "The resulting object is the rational function Q_n itself, so the numerator property can refer to the numerator of that rational function.",
+      "definitions": "The term is (-1)^i times n choose i, divided by the image of the composition f(X^i) in the rational function field.",
+      "dependencies": "Finset.range, Nat.choose, Polynomial.comp, algebraMap and RatFunc encode the index, coefficient, substitution and ambient field.",
+      "hypotheses": "Equation (3.1) is introduced for nonconstant real-rooted f with f(1) ≠ 0, while the manuscript separately states the totalized boundary convention.",
+      "nonvacuity": "For the documented setting f(1) ≠ 0, each denominator evaluates at X = 1 to the same nonzero constant and is a nonzero polynomial.",
+      "quantifiers": "For each fixed f and natural order n, the summation index traverses the n + 1 integers from zero through n.",
+      "scope_and_credit": "Takashi Agoh defines this sum in Equation (3.1) on page 6. The same summand is used for the conjecture on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent zero gives the unit divisor one. A sum equal to zero has zero numerator and satisfies the stated divisibility.",
+      "clause": "reduced-numerator",
+      "conclusion": "Agoh’s phrase “at least” corresponds to divisibility of the reduced numerator by the indicated power, allowing higher multiplicity.",
+      "definitions": "The .num projection takes the reduced numerator of the resulting rational function. Polynomial C embeds the real constant one in X − C 1.",
+      "dependencies": "RatFunc.num determines the numerator after reduction. The target uses polynomial divisibility and never uses a chosen product denominator as numerator.",
+      "hypotheses": "The structural nonzero and splitting hypotheses are attached to the outer conjecture. The numerator itself is defined for every rational function.",
+      "nonvacuity": "The condition has polynomial content at positive order, and the fixed counterexample certificate verifies it at every order for a nonconstant f.",
+      "quantifiers": "For each natural order n the numerator is formed after summing in RatFunc, and divisibility is checked in the polynomial ring.",
+      "scope_and_credit": "The page 9 conjecture concerns the numerator of Q_n from page 6. The sourced root condition is in the separate right side of the equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 0 instance is automatic inside the universal condition. It does not create a separate claim that the structural disjunction holds at order zero.",
+      "clause": "all-orders-equivalence",
+      "conclusion": "The iff preserves both directions. Theorem 3.1 gives the simple-root sufficient case, and the cited refutation violates the necessity implication.",
+      "definitions": "The left side is agohAlternatingNumeratorProperty, a universal predicate on orders. The right side is the disjunction of the two structural predicates.",
+      "dependencies": "The two sides unfold to the four manuscript definitions and the RatFunc numerator property. The Trureturing proof is an independent citation for the negation.",
+      "hypotheses": "Real coefficients, a nonzero polynomial and splitting are the restrictions surrounding the entire equivalence.",
+      "nonvacuity": "The fixed certificate supplies a splitting nonzero square for which the left side holds and both disjuncts on the right are false.",
+      "quantifiers": "The equivalence is asserted separately for every admissible f. The quantifier over n is internal to its left side only.",
+      "scope_and_credit": "The unnumbered conjecture on page 9 is Agoh’s. Theorem 3.1 and the following paragraph on page 7 support the distinction between sufficiency and necessity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is allowed and gives a nonzero constant. A pure positive power has only the root zero and can have a repeated root.",
+      "clause": "nonzero-monomial",
+      "conclusion": "Monomiality is one sufficient alternative in the disjunction on the right side of the equivalence.",
+      "definitions": "Polynomial.monomial d a denotes aX^d. The coefficient condition fixes the intended nonzero meaning of the word monomial.",
+      "dependencies": "The exact polynomial equality uses Mathlib’s monomial constructor with the degree first and the coefficient second.",
+      "hypotheses": "The entire conjecture already assumes f ≠ 0 and splitting. The right side disjunct explicitly retains the condition a ≠ 0.",
+      "nonvacuity": "Constants and single powers satisfy the existential form. The fixed square has nonzero coefficients in two different degrees and fails it.",
+      "quantifiers": "A monomial is specified by existential choices of a natural degree d and a nonzero real coefficient a.",
+      "scope_and_credit": "The page 9 conjecture names monomials as a separate alternative. Equation (1.1) gives the related binomial model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonzero constant there are no roots, so the universal implication holds. Root zero is permitted and must be simple for this disjunct.",
+      "clause": "simple-roots-away-from-one",
+      "conclusion": "The second disjunct requires that each root has multiplicity one and differs from one. Theorem 3.1 supplies this sufficient case.",
+      "definitions": "A simple root is characterized by rootMultiplicity a = 1, and the second conjunct compares the root a with the real number one.",
+      "dependencies": "Polynomial.IsRoot and rootMultiplicity state the condition directly. The equality to one is a multiplicity equality in the natural numbers.",
+      "hypotheses": "The outer Splits hypothesis ensures that testing the real roots covers all roots of the admissible polynomial.",
+      "nonvacuity": "A linear polynomial with root other than one meets the condition. The repeated root two in the fixed witness fails the multiplicity condition.",
+      "quantifiers": "Every real a is tested, with the root predicate triggering the two requirements exactly when a is a root.",
+      "scope_and_credit": "Agoh states this alternative on page 9. The distinct roots in Equation (3.2) and Theorem 3.1 on page 7 provide its original context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For i > 0, composition with X^i sends distinct degrees to distinct degrees, so f ≠ 0 keeps the denominator polynomial nonzero.",
+      "clause": "equation-domain-and-totalized-division",
+      "conclusion": "The manuscript interprets the exceptional i = 0 summand as zero when f(1) = 0. It preserves the printed domain of the equivalence.",
+      "definitions": "When i = 0, the substituted polynomial is the constant f(1). RatFunc division uses the field convention 1/0 = 0.",
+      "dependencies": "This convention follows from total division in RatFunc ℝ. It is localized to the zero denominator of the i = 0 term for admissible f.",
+      "hypotheses": "Page 6 introduces Equation (3.1) for nonconstant f with no root at one. Page 9 states real-rootedness and nonzeroness without restating those restrictions.",
+      "nonvacuity": "The fixed refutation uses f(1) = 1 and a nonconstant f, satisfying the ordinary domain of Equation (3.1) as well as the frozen target.",
+      "quantifiers": "The final conjecture quantifies over all nonzero splitting f. For every natural order the sum includes the i = 0 term.",
+      "scope_and_credit": "Agoh supplies Equation (3.1) and the conjecture. The disclosed convention is part of the formalization, and the Trureturing counterexample uses ordinary denominators.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5146a8441b84b2ada5a81d5f8972e7347be727f96700ae00f5e5bd20aba330f",
+  "repository": "lean4human/L4H-20261210-153731-8EB1-agoh-alternating-numerator-characterization",
+  "reviewer_operation": "site-review-JKeYMmSbxa-S8CwX19QF7U9ycNblTD3gTQx3mt3Hy-I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers both languages of the saved publication, the frozen manuscript and every definition and quantifier in the fixed Lean proposition. Agoh’s page 9 conjecture uses Equation (3.1) on page 6. Page 7 proves sufficiency in the simple-root case and points the reader to the conjecture for the converse. Reading all natural orders as one property of each f agrees with that context and the fixed upstream claim. The manuscript discloses how the totalized rational functions extend the page 6 setup. The fixed witness satisfies that original setup and refutes the necessity implication, so its application covers the complete equivalence.",
+  "source_digest": "5ed9fd2f376fcf107b29f2d55c4c7c4388463f3797465c3cb185f388660131e3",
+  "target_id": "proposition"
+}

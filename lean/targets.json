@@ -24,6 +24,30 @@
           "value": "这个猜想考察各阶既约分子都能被 $(X-1)^n$ 整除时，在实数域上完全分裂的多项式是否必为单项式，或只有异于 $1$ 的单根。它把 Agoh 单根定理的逆向问题表述为有理函数既约分子的整除问题。"
         }
       },
+      "review": {
+        "boundary_cases": "The order zero condition has unit divisor. Nonzero constants are allowed. When f(1) = 0, totalized division gives zero for the index-zero term and the positive-index compositions are nonzero.",
+        "correspondence": {
+          "conclusion": "All natural orders satisfy the polynomial divisibility if and only if the polynomial is a monomial or all its roots are simple and different from one.",
+          "correspondence": "The clauses anchor each part of the original statement and assumptions to literal manuscript and Lean bytes, including the location of the universal order quantifier inside the equivalence.",
+          "definitions": "The alternating binomial sum is an element of RatFunc over the reals. Its reduced numerator, nonzero monomial predicate and multiplicity-one root predicate are represented directly.",
+          "hypotheses": "The outer hypotheses are f ≠ 0 and that f splits over the reals. The assumptions distinguish the page 6 setup at f(1) ≠ 0 from the totalized convention for the page 9 quantifier.",
+          "reviewer": "site-review-JKeYMmSbxa-S8CwX19QF7U9ycNblTD3gTQx3mt3Hy-I",
+          "scope": "This review covers the whole page 9 conjecture. The page 8 discussion of higher-order factors for multiple roots and of analogous factors for nonreal roots leaves separate questions.",
+          "source_statement": "The complete target is Takashi Agoh’s unnumbered conjecture on page 9 of INTEGERS 26 (2026), A9, with Equation (3.1) on page 6 and the context of Theorem 3.1 on page 7."
+        },
+        "dependencies": "The target uses Mathlib’s Polynomial, Finset, RatFunc and natural binomial coefficients. Equation (3.1) supplies the definition, Theorem 3.1 supplies a partial result and the fixed Trureturing declaration refutes the full target.",
+        "domains": "The coefficients and roots are real. The polynomial f is nonzero and splits. Orders, summation indices and monomial exponents are natural numbers. Numerator divisibility is in the real polynomial ring.",
+        "evidence": {
+          "audit_sha256": "1f0c6206dfe6c84ce577ad583e6ce7b5ae999d5f5f48ddb452d58c47d51978c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5146a8441b84b2ada5a81d5f8972e7347be727f96700ae00f5e5bd20aba330f"
+        },
+        "nonvacuity": "The fixed nonconstant square splits, has value one at one and satisfies the reduced-numerator condition at all orders, while having a repeated root and at least two nonzero coefficients.",
+        "preparer": "site-publication-e3b56f1d66043bba1c5ef82697cc0b6714ecfa2f",
+        "reviewer": "site-review-JKeYMmSbxa-S8CwX19QF7U9ycNblTD3gTQx3mt3Hy-I",
+        "source_sha256": "5ed9fd2f376fcf107b29f2d55c4c7c4388463f3797465c3cb185f388660131e3",
+        "target_digest": "ba5665408f8a638c19755fd286252e51ce57929ffc41415800c32cf3f15be056"
+      },
       "source": {
         "authors": [
           "Takashi Agoh"
@@ -34,7 +58,7 @@
         "revision": "e3b56f1d66043bba1c5ef82697cc0b6714ecfa2f",
         "sha256": "5ed9fd2f376fcf107b29f2d55c4c7c4388463f3797465c3cb185f388660131e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba5665408f8a638c19755fd286252e51ce57929ffc41415800c32cf3f15be056"
     }
   }
